@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>I Health Chatbot</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="panel intake-panel" aria-label="Patient information">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">I</div>
+          <div>
+            <p class="eyebrow">AI assisted symptom triage</p>
+            <h1>I Health Chatbot</h1>
+          </div>
+        </div>
+
+        <p class="safety-note">
+          This tool suggests possible conditions to discuss with a clinician. It is not a medical diagnosis.
+        </p>
+
+        <form id="intakeForm" class="intake-form">
+          <label>
+            Age
+            <input id="ageInput" type="number" min="0" max="120" step="0.1" placeholder="e.g. 32" required />
+          </label>
+
+          <label>
+            Sex / gender context
+            <select id="genderInput" required>
+              <option value="">Select</option>
+              <option value="female">Female</option>
+              <option value="male">Male</option>
+              <option value="intersex">Intersex</option>
+              <option value="transgender">Transgender</option>
+              <option value="nonbinary">Non-binary</option>
+              <option value="prefer-not">Prefer not to say</option>
+            </select>
+          </label>
+
+          <label>
+            Symptom duration
+            <input id="durationInput" type="text" placeholder="e.g. 2 days, sudden, 3 weeks" />
+          </label>
+
+          <label>
+            Severity
+            <select id="severityInput">
+              <option value="">Select 1-10</option>
+              <option value="1">1 - very mild</option>
+              <option value="2">2</option>
+              <option value="3">3</option>
+              <option value="4">4</option>
+              <option value="5">5 - moderate</option>
+              <option value="6">6</option>
+              <option value="7">7</option>
+              <option value="8">8 - severe</option>
+              <option value="9">9</option>
+              <option value="10">10 - worst</option>
+            </select>
+          </label>
+        </form>
+
+        <div class="signals" aria-label="Safety signals">
+          <div>
+            <strong>Emergency aware</strong>
+            <span>Chest pain, stroke signs, anaphylaxis, severe breathing trouble, sepsis signs.</span>
+          </div>
+          <div>
+            <strong>Wide local library</strong>
+            <span>Cold, allergy, infections, asthma, diabetes, heart, liver, kidney, neurologic, mental health, and more.</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel chat-panel" aria-label="Health chatbot">
+        <div class="toolbar">
+          <div>
+            <p class="eyebrow">Conversation</p>
+            <h2>Describe what is happening</h2>
+            <p id="pipelineStatus" class="pipeline-status">NLP -> RAG -> LLM pipeline checking...</p>
+          </div>
+          <button id="clearButton" type="button" title="Clear conversation" aria-label="Clear conversation">Clear</button>
+        </div>
+
+        <div class="quick-actions" aria-label="Example symptoms">
+          <button type="button" data-example="I have fever, sore throat, runny nose, body aches, and fatigue since yesterday.">Cold or flu</button>
+          <button type="button" data-example="I have chest pressure, sweating, nausea, and pain going to my left arm.">Chest pain</button>
+          <button type="button" data-example="I have yellow eyes, dark urine, nausea, and pain on the right side of my upper belly.">Liver signs</button>
+          <button type="button" data-example="I feel very thirsty, urinate a lot, feel tired, and my vision is blurry.">Sugar symptoms</button>
+        </div>
+
+        <section id="messages" class="messages" aria-live="polite"></section>
+
+        <form id="chatForm" class="composer">
+          <label class="sr-only" for="symptomInput">Symptoms</label>
+          <textarea
+            id="symptomInput"
+            rows="4"
+            placeholder="Type symptoms, location, timing, medicines, allergies, pregnancy status, and known conditions..."
+            required
+          ></textarea>
+          <button type="submit">Analyze</button>
+        </form>
+      </section>
+    </main>
+
+    <script src="./knowledge-base.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
